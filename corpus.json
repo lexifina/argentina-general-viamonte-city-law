@@ -1,0 +1,21 @@
+{
+ "corpus": "ar/buenos-aires/general-viamonte/acts",
+ "path": "argentina/buenos-aires/general-viamonte/acts",
+ "acts": 72,
+ "future_branch": "futuro",
+ "publisher": "Boletín Oficial Municipal de General Viamonte (SIBOM)",
+ "name": "General Viamonte",
+ "code": "AR-B-GENERAL-VIAMONTE",
+ "language": "es",
+ "coverage": "72 acts, 72 dated versions from 2017-05-07 to 2018-12-16; current text only, as the publisher gave it",
+ "history": "current-only",
+ "history_from": "2017-05-07",
+ "record_to": "2026-11-01",
+ "checked_on": "2026-11-01",
+ "record_note": "Publisher: Boletín Oficial Municipal de General Viamonte (SIBOM).",
+ "in_force_trailer": "In-force",
+ "citation": {
+  "file": "([^/]+)/art-0*([0-9]+)\\.md",
+  "cites": "[Aa]rt(í|i)?(culo|\\.)? ?{n}([^0-9]|$)"
+ }
+}
