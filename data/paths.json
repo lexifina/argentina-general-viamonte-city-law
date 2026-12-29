@@ -1,7 +1,7 @@
 {
 "layout": "<kind>/<year>/<number>",
 "since": "2026-11-11",
-"note": "Act folders before the layout move were named by the act id (slug); paths maps each id to its folder. Ids not placed by the rule keep their folder.",
+"note": "Act folders before the layout move were named by the act id (slug); paths maps each id to its folder. \"place\" gives a new act its folder; an act no rule places is held.",
 "paths": {
 "ordenanza-3227-2017": "ordenanza/2017/3227",
 "ordenanza-3232-2017": "ordenanza/2017/3232",
@@ -48,9 +48,9 @@
 "ordenanza-3274-2017": "ordenanza/2017/3274",
 "ordenanza-3275-2017": "ordenanza/2017/3275",
 "ordenanza-3276-2017": "ordenanza/2017/3276",
-"ordenanza-3277-21017": "ordenanza-3277-21017",
+"ordenanza-3277-21017": "ordenanza/2017/3277-21017",
 "ordenanza-3278-2017": "ordenanza/2017/3278",
-"ordenanza-3278-2017-1179453": "ordenanza-3278-2017-1179453",
+"ordenanza-3278-2017-1179453": "ordenanza/2017/3278-1179453",
 "ordenanza-3279-2017": "ordenanza/2017/3279",
 "ordenanza-3280-2017": "ordenanza/2017/3280",
 "ordenanza-3281-2017": "ordenanza/2017/3281",
@@ -75,5 +75,39 @@
 "ordenanza-3315-2018": "ordenanza/2018/3315",
 "ordenanza-3318-2018": "ordenanza/2018/3318",
 "ordenanza-3339-2018": "ordenanza/2018/3339"
-}
+},
+"place": [
+[
+"(ordenanza|decreto|resolucion|decreto-ley)-(\\d[0-9a-z]*)-(1[6-9]\\d\\d|20[0-2]\\d)",
+"\\1/\\3/\\2"
+],
+[
+"(ordenanza|decreto|resolucion|decreto-ley)-(\\d[0-9a-z]*)-(1[6-9]\\d\\d|20[0-2]\\d)-(.+)",
+"\\1/\\3/\\2-\\4"
+],
+{
+"id": "(ordenanza|ley|decreto|decreto-ley)-([0-9a-z-]+)",
+"trailers": {
+"Published": "(?P<year>\\d{4})-.*"
+},
+"to": "\\1/\\g<year>/\\2"
+},
+{
+"id": "(ordenanza|ley|decreto|decreto-ley)-([0-9a-z-]+)",
+"trailers": {
+"In-force": "(?P<year>\\d{4})-.*"
+},
+"to": "\\1/\\g<year>/\\2"
+},
+[
+"(constitu\\w*|konstitu\\w*|verfassung|grundgesetz|lei-organica|ustava|ustav)(-.*)?",
+"constitution/\\g<0>"
+],
+[
+"(cod|kodeks|kodeksi|kodik|kod|codice|code|kodex)[a-z]*-.+",
+"code/\\g<0>"
+]
+],
+"unplaced": "hold",
+"extended": "2026-12-29"
 }
